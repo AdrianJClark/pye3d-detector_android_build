@@ -2,12 +2,20 @@
 
 import os
 import platform
+import numpy as np
 
 from setuptools import find_packages
 from skbuild import setup
 
 cpp_dir = "pye3d/cpp"
-cmake_args = []
+
+numpy_include_dir = np.get_include()
+
+cmake_args = [
+    f"-DNumPy_INCLUDE_DIR={numpy_include_dir}",
+    f"-DNUMPY_INCLUDE_DIR={numpy_include_dir}",
+    f"-DPython3_NumPy_INCLUDE_DIRS={numpy_include_dir}",
+]
 
 if os.environ.get("CI", "false") == "true" and platform.system() == "Windows":
     # The Ninja cmake generator will use mingw (gcc) on windows travis instances, but we

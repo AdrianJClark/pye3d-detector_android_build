@@ -5,16 +5,32 @@ requires = [
     "scikit-build",
     "cmake",
     "ninja; platform_system!='Windows'",
-    "numpy",
+    "numpy<2.0; python_version<'3.9'",
+    "numpy==2.0.2; python_version>='3.9' and python_version<'3.13'",
+    "numpy==2.3.2; python_version=='3.13'",
+    "numpy==2.3.2; python_version=='3.14'",
     "cython",
     "setuptools_scm[toml]>=3.4.1"
 ]
 build-backend = "setuptools.build_meta"
 
+[tool.cibuildwheel]
+build = "cp313-android_*"
+skip = ""
+
+before-build = "rm -rf _skbuild"
+test-skip = "*-android_*"
+
 [tool.black]
 skip-string-normalization = true
 
 [tool.setuptools_scm]
+
+[tool.cibuildwheel.android]
+archs = ["arm64_v8a"]
+
+[tool.cibuildwheel.android.environment]
+PIP_EXTRA_INDEX_URL = "https://chaquo.com/pypi-upstream/"
 
 [pytest.enabler.cov]
 addopts = "--cov"
