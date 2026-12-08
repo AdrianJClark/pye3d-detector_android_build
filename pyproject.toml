@@ -25,6 +25,7 @@ test-skip = "*-android_*"
 skip-string-normalization = true
 
 [tool.setuptools_scm]
+local_scheme = "no-local-version"
 
 [tool.cibuildwheel.android]
 archs = ["arm64_v8a"]
